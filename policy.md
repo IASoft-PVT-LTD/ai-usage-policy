@@ -201,4 +201,4 @@ While IASoft has a single engineer, the written predictions and their results ar
 
 **Whose insight, and when? What if the engineer who holds the insight leaves?**
 
-The expiry rule in section 6.2 already handles the solo version of this problem: six-months-from-now me is effectively an engineer who has left, and the policy treats them that way. Bus factor across several engineers is out of scope for now, since I'm the only engineer IASoft has and I never plan to leave. When IASoft grows to a point where it can afford to hire other people, this needs to be revisited.
+The expiry rule in section 6.2 already handles the solo version of this problem: six-months-from-now `dev0` is effectively an engineer who has left, and the policy treats them that way. Bus factor across several engineers is out of scope for now, since `dev0` is the only engineer IASoft has and he never plans to leave. When IASoft grows to a point where it can afford to hire other people, this needs to be revisited.
