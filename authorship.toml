@@ -1,0 +1,12 @@
+# Top-level keys first: a key after an [[area]] table belongs to that table.
+engineers = ["*@iasoft.dev"]
+excluded = []
+not_code = ["**/*.md", "docs/**", "LICENSE-*"]
+
+[[area]]
+name = "Tools"
+paths = ["tools/**"]
+
+[[area]]
+name = "CI"
+paths = [".github/**"]
