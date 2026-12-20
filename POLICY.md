@@ -6,6 +6,7 @@
 | CWP-UAI-002 | 0.0.2 | Expanded into full text; reordered the "why" level; added concurrency, measurement, recording and expiry, required levels and review | 20th Dec 2026 |
 | CWP-UAI-002 | 0.0.3 | Dev0 revision of the Claude-authored 0.0.2 text | 20th Dec 2026 |
 | CWP-UAI-002 | 0.0.4 | Insight held only by people; recording, required levels and review now point to the Insight-Map tooling; wording fixes | 20th Dec 2026 |
+| CWP-UAI-002 | 0.0.5 | Authorship recorded for bookkeeping and audits only; AI-Human-Map retired in favour of the Insight-Map; mechanical generation needs no AI trailer | 20th Dec 2026 |
 
 ## 1. Purpose and Scope
 
@@ -23,7 +24,7 @@ The policy has three parts:
 
 ### 2.1 The spectrum of AI-assisted coding
 
-"AI-assisted coding" isn't one practice, it's a spectrum. At one end, an AI tool does mechanical work the engineer could have done themselves and fully understands: renaming, boilerplate, a well-specified function, translating a known algorithm. At the other end is *vibecoding*: describing what you want, accepting whatever comes back because it seems to work, and never forming an understanding of what was produced. Most real work sits somewhere in between, and where it sits can change from one commit to the next.
+"AI-assisted coding" isn't one practice, it's a spectrum. At one end is *mechanical generation*: the AI does work whose result is fully determined by what the engineer asked for, so the engineer could predict it exactly before seeing it. Examples are renaming, reformatting, boilerplate, and completing the line the engineer is already typing. At the other end is *vibecoding*: describing what you want, accepting whatever comes back because it seems to work, and never forming an understanding of what was produced. Most real work sits somewhere in between, and where it sits can change from one commit to the next.
 
 A useful policy has to say something about the whole spectrum, not only its two ends.
 
@@ -46,7 +47,7 @@ The Trust Levels policy decided how much to trust code by who or what typed it. 
 - An engineer who generates code with an AI tool and then studies it until they understand it completely knows that code as well as if they had typed it.
 - An engineer who types code by hand, following a pattern they don't really understand, gets more trust than they should.
 
-The problem is the gap between *typing* and *understanding*. This policy closes it by measuring understanding directly. Authorship is still recorded (section 3.5), but it no longer decides anything.
+The problem is the gap between *typing* and *understanding*. This policy closes it by measuring understanding directly. Authorship is still recorded, but only for bookkeeping and audits (section 3.6). It no longer decides anything.
 
 That leaves the hard question: what does it mean to "understand" code? The next section answers it.
 
@@ -96,9 +97,17 @@ It doesn't matter whether the engineer wrote `C` by hand, copied it from somewhe
 
 If an AI generates a whole system's worth of kernel code, and an engineer studies it until they can do `#3.2`, that engineer has the highest insight level into that code, exactly as if they had written it themselves.
 
-Authorship is still recorded, through engineer IDs and AI trailers on commits, for auditing and record keeping. But authorship and insight are separate: neither one is used to infer the other.
+Authorship and insight are separate: neither one is used to infer the other.
 
 **Insight is held only by people.** An AI can help an engineer gain insight, for example by proposing changes for them to predict (section 5.2), but an AI can never hold an insight level itself.
+
+### 3.6 Recording authorship
+
+Authorship is recorded only for bookkeeping and audits. It is never used to decide whether code may be built on, changed or shipped, and it isn't measured or reported the way insight is.
+
+- **AI commits are marked.** A commit that an AI wrote all or part of names the AI in a trailer with the exact model and the vendor's no-reply address, for example `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Any other model that wrote part of it is named with `Assisted-by: <model name> (<tool>)`.
+- **Mechanical generation needs no trailer.** Work at the mechanical end of the spectrum (section 2.1) is the engineer's own: the AI only typed what the engineer had already fully decided. When unsure whether a change is mechanical, add the trailer.
+- **The record is kept intact.** Trailers are never removed, and history is never rewritten to change them. Commits with trailers aren't squash-merged, since squashing can drop them.
 
 ## 4. Insight Levels
 
@@ -204,7 +213,7 @@ Sections 6 to 8 are put into practice by the Insight-Map, specified in [docs/INS
 - **`tools/insight_map.py`** reads `insight.toml` and the `Insight:` trailers, works out each section's verified level (applying the expiry rules of section 6.2), and blocks a pull request that changes a section without the insight it requires (sections 7.2 and 8). Urgent fixes (section 7.2) and lowered levels (section 7.1) are marked with their own trailers.
 - **`Insight-Map.md`**, generated by the tool, is public. It shows each section's required level, its verified level and who holds it. The evidence behind each level stays internal.
 
-Authorship is measured separately by the AI-Human-Map ([docs/AI-HUMAN-MAP-SPEC.md](docs/AI-HUMAN-MAP-SPEC.md)), for the audit record described in section 3.5.
+The Insight-Map supersedes the **AI-Human-Map**, which measured each author's share of the code. The AI-Human-Map and its CI check are retired: repositories that still have them remove the tool, the map, its configuration and its CI job. Authorship stays in the commit trailers described in section 3.6, which is all the bookkeeping and audits need.
 
 ## 10. Known Problems (out of scope for now)
 

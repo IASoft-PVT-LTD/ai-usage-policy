@@ -1,6 +1,7 @@
 # Top-level keys first: a key after a [[section]] table belongs to that table.
-# engineers, not_code and excluded come from authorship.toml.
 owners = ["dev0@iasoft.dev"]
+engineers = ["*@iasoft.dev"]
+not_code = ["**/*.md", "LICENSE-*", ".gitignore"]
 
 [[section]]
 name = "tools"
