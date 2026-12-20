@@ -2,7 +2,7 @@
 
 IASoft's policy on using AI to write code, and the tool that checks repositories against it.
 
-What matters is whether the code is understood, not who or what typed it. The [Insight-Map](docs/INSIGHT-MAP-SPEC.md) shows, for each section of a repository's code, the insight level it requires and which engineer holds it, and blocks changes that lack it. Authorship is recorded in commit trailers for bookkeeping and audits only (policy section 3.6).
+With the new policy, what matters is whether the code is understood, not who or what typed it (The old trust level based policy focused solely on who typed the code, e.g. `AI-Human-Map`). The [Insight-Map](docs/INSIGHT-MAP-SPEC.md) shows, for each section of a repository's code, the insight level it requires and which engineer holds it, and blocks changes that lack it. Authorship is recorded in commit trailers for bookkeeping and audits only (policy section 3.6).
 
 | Path | What it is |
 | --- | --- |
