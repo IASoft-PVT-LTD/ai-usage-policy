@@ -7,6 +7,7 @@
 | CWP-UAI-002 | 0.0.3 | Dev0 revision of the Claude-authored 0.0.2 text | 20th Dec 2026 |
 | CWP-UAI-002 | 0.0.4 | Insight held only by people; recording, required levels and review now point to the Insight-Map tooling; wording fixes | 20th Dec 2026 |
 | CWP-UAI-002 | 0.0.5 | Authorship recorded for bookkeeping and audits only; AI-Human-Map retired in favour of the Insight-Map; mechanical generation needs no AI trailer | 20th Dec 2026 |
+| CWP-UAI-002 | 0.0.6 | Insight held by an accountable individual who passed the checks, instead of "only by people"; role of a business; terms for AI models if the law recognizes them | 23rd Dec 2026 |
 
 ## 1. Purpose and Scope
 
@@ -99,8 +100,6 @@ If an AI generates a whole system's worth of kernel code, and an engineer studie
 
 Authorship and insight are separate: neither one is used to infer the other.
 
-**Insight is held only by people.** An AI can help an engineer gain insight, for example by proposing changes for them to predict (section 5.2), but an AI can never hold an insight level itself.
-
 ### 3.6 Recording authorship
 
 Authorship is recorded only for bookkeeping and audits. It is never used to decide whether code may be built on, changed or shipped, and it isn't measured or reported the way insight is.
@@ -108,6 +107,14 @@ Authorship is recorded only for bookkeeping and audits. It is never used to deci
 - **AI commits are marked.** A commit that an AI wrote all or part of names the AI in a trailer with the exact model and the vendor's no-reply address, for example `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Any other model that wrote part of it is named with `Assisted-by: <model name> (<tool>)`.
 - **Mechanical generation needs no trailer.** Work at the mechanical end of the spectrum (section 2.1) is the engineer's own: the AI only typed what the engineer had already fully decided. When unsure whether a change is mechanical, add the trailer.
 - **The record is kept intact.** Trailers are never removed, and history is never rewritten to change them. Commits with trailers aren't squash-merged, since squashing can drop them.
+
+### 3.7 Who can hold insight
+
+**Insight is held by an individual who has passed the checks (section 5) and can be held legally accountable for the code.** Both are required: accountability without understanding is only a signature, and understanding without accountability leaves nobody answerable for the code.
+
+- **Today, that means a natural person.** An AI can help an engineer gain insight, for example by proposing changes for them to predict (section 5.2), but it cannot be held accountable for code, so it cannot hold an insight level itself.
+- **A business holds insight only through its people.** It is responsible for making sure its code meets the required levels (section 7), but it cannot take a check, so no level is ever recorded in its name. When the person who holds a level leaves, the level leaves with them.
+- **If the law comes to recognize AI models as accountable in their own right,** they may hold insight on the same terms: by passing the same checks. Legal recognition alone is not enough. This policy will be revised before any AI model's level is recorded.
 
 ## 4. Insight Levels
 

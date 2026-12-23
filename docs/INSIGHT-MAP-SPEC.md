@@ -8,7 +8,7 @@ The map has one table and one sentence of notes, and nothing else. It's generate
 1. **`insight.toml`**, which divides the code into sections and gives each one a required level.
 2. **`Insight:` trailers** on commits, which record that an engineer passed the checks for a level.
 
-Insight is held only by people. An AI can never hold an insight level, whoever wrote the code.
+Insight is held by an individual who has passed the checks and can be held legally accountable for the code (policy section 3.7). Today that means a natural person: neither an AI nor a business can hold an insight level, whoever wrote the code.
 
 ## Sections: `insight.toml`
 
@@ -159,7 +159,7 @@ Section definitions at `HEAD` are applied to the whole history. Merge commits ar
 ### Rules
 
 1. **Only record a level you passed.** Write the predictions down first, then check them (policy section 5). Never record a level from reading the code alone.
-2. **Only people record insight.** An AI agent can prepare checks, such as proposing changes for an engineer to predict, but never writes an `Insight:` trailer.
+2. **Only the engineer who passed the checks records the level.** An AI agent can prepare checks, such as proposing changes for an engineer to predict, but never writes an `Insight:` trailer.
 3. **Never rewrite history to change a record.** Use a `[[void]]` entry instead.
 4. **Don't squash-merge commits with `Insight:` trailers.** Squashing can drop them. Use a merge commit or a rebase merge.
 5. **Refresh the map within 24 hours** of the latest commit or expiry: run `python3 tools/insight_map.py` and commit the map.

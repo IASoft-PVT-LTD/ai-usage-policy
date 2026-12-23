@@ -43,8 +43,9 @@ END = "<!-- /measured -->"
 STALE_LIMIT_HOURS = 24  # how long --allow-stale lets the map lag behind the latest commit or expiry
 DAY = 86400
 
-# Addresses of AI authors. Insight is held only by people, so none of these may ever hold a level, whatever
-# the engineers patterns say.
+# Addresses of AI authors. Insight is held by individuals who can be held legally accountable for the code
+# (policy section 3.7), which an AI can't be today, so none of these may hold a level, whatever the
+# engineers patterns say.
 AI_ADDRESSES = {"noreply@anthropic.com", "noreply@google.com"}
 
 SECTION_NAME = re.compile(r"[A-Za-z0-9._/+-]+\Z")
@@ -338,8 +339,8 @@ def measure(config, now, base=None):
                 continue
             holder = canonical(f["by"])
             if not config.is_engineer(holder):
-                problems.append(f"{where}: {f['by']} isn't an engineer. Only people listed as engineers can hold "
-                                "insight, never an AI")
+                problems.append(f"{where}: {f['by']} isn't an engineer. Only an engineer who can be held "
+                                "accountable for the code can hold insight, which an AI can't be today")
                 continue
             if holder != canonical(c.email):
                 problems.append(f"{where}: by= must be the commit's author ({c.email})")
